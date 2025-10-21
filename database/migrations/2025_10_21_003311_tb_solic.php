@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('TB_TIP_PED', function (Blueprint $table) {
-            $table->string('CD_AREA', 11)->nullable();
-            // TODO: Add foreign key constraint after schema review
+        Schema::create(table: 'TB_SOLIC', callback: function (Blueprint $table) {
+            $table->id('CD_SOLICITANTE');
+            $table->string('NM_SOLICITANTE', 50);
+            $table->string('DS_LOCAL_TRABALHO', 50);
+            $table->string('DS_PROFISSAO', 50);
         });
     }
 
@@ -22,8 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('TB_TIP_PED', function (Blueprint $table) {
-            $table->dropColumn('CD_AREA');
-        });
+        Schema::dropIfExists('TB_SOLIC');
     }
 };

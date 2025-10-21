@@ -11,9 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create(table: 'tipo_pedido', callback: function (Blueprint $table) {
-            $table->id();
-            $table->string('pedido');
+        Schema::create(table: 'TB_TIP_PED', callback: function (Blueprint $table) {
+            $table->id('CD_TIP_PED');
+            $table->string('DS_TIP_PED', 30);
+            $table->integer('CD_CATEGORIA');
         });
     }
 
@@ -22,6 +23,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+         Schema::dropIfExists('TB_TIP_PED');
     }
 };

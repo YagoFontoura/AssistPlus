@@ -4,15 +4,16 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-return new class extends Migration {
+return new class extends Migration
+{
     /**
      * Run the migrations.
      */
     public function up(): void
     {
-        Schema::create(table: 'status_pedido', callback: function (Blueprint $table) {
-            $table->id();
-            $table->string('nome');
+        Schema::create(table: 'TB_CATEGORIA', callback: function (Blueprint $table) {
+            $table->id('CD_CATEGORIA');
+            $table->string('DS_CATEGORIA', 40);
         });
     }
 
@@ -21,6 +22,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('TB_CATEGORIA');
     }
 };

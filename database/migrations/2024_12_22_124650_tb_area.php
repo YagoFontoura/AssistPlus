@@ -11,9 +11,9 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create(table: 'area', callback: function (Blueprint $table) {
-            $table->id();
-            $table->string('area');
+        Schema::create(table: 'TB_AREA', callback: function (Blueprint $table) {
+            $table->id('CD_AREA');
+            $table->string('DS_AREA');
         });
     }
 
@@ -22,6 +22,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('TB_AREA');
     }
 };
